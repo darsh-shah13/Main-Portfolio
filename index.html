@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darsh Shah | Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+            margin: 0;
+        }
+        
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555; 
+        }
+        
+        .text-gradient {
+            background: linear-gradient(to right, #fff, #aaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .reveal-text {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-white selection:text-black">
+    <div id="canvas-container"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full p-6 z-50 mix-blend-difference text-white">
+        <div class="flex justify-between items-center max-w-7xl mx-auto">
+            <div class="text-2xl font-bold tracking-tighter">DS.</div>
+            <div class="text-sm hidden md:block font-mono">EST. 2008</div>
+        </div>
+    </nav>
+
+    <main class="relative z-10">
+        <!-- Hero Section -->
+        <section class="h-screen flex flex-col justify-center items-center px-6 text-center" id="hero">
+            <div class="overflow-hidden mb-2">
+                <h1 class="hero-text text-6xl md:text-9xl font-bold tracking-tighter translate-y-full">
+                    DARSH SHAH
+                </h1>
+            </div>
+            <div class="overflow-hidden max-w-2xl">
+                <p class="hero-sub text-xl md:text-2xl text-gray-400 translate-y-full font-light">
+                    17 y/o Student, Designer & Developer from India
+                </p>
+            </div>
+            
+            <div class="absolute bottom-10 animate-bounce">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- About & Skills -->
+        <section class="min-h-screen py-20 px-6 max-w-7xl mx-auto flex items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 w-full">
+                <div class="space-y-8 about-trigger">
+                    <h2 class="text-sm uppercase tracking-widest text-gray-500">Who I Am</h2>
+                    <div class="text-3xl md:text-4xl font-medium leading-tight">
+                        I'm a 17-year-old student based in India with a knack for academics and creativity. I bridge the gap between <span class="text-gray-400">logic</span> and <span class="text-gray-400">design</span>.
+                    </div>
+                    <p class="text-lg text-gray-400 leading-relaxed max-w-md">
+                        Currently learning how to code while developing my skills in UI/UX and Product Design. I'm particularly fascinated by the potential of AI and its applications in creating smarter digital experiences.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="glass-card p-6 rounded-xl">
+                            <h3 class="text-xs font-bold text-gray-500 uppercase mb-2">Location</h3>
+                            <p class="text-xl">India 🇮🇳</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-xl">
+                            <h3 class="text-xs font-bold text-gray-500 uppercase mb-2">Education</h3>
+                            <p class="text-xl">Student</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-12 skills-trigger flex flex-col justify-center">
+                    <div class="space-y-6">
+                        <h2 class="text-sm uppercase tracking-widest text-gray-500 mb-8">What I Do</h2>
+                        
+                        <div class="skill-item group cursor-pointer">
+                            <div class="flex justify-between items-center py-6 border-b border-gray-800 group-hover:border-white transition-colors duration-300">
+                                <h3 class="text-3xl md:text-4xl font-light group-hover:pl-4 transition-all duration-300">Coding</h3>
+                                <span class="text-gray-600 group-hover:text-white transition-colors">01</span>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item group cursor-pointer">
+                            <div class="flex justify-between items-center py-6 border-b border-gray-800 group-hover:border-white transition-colors duration-300">
+                                <h3 class="text-3xl md:text-4xl font-light group-hover:pl-4 transition-all duration-300">UI & UX Design</h3>
+                                <span class="text-gray-600 group-hover:text-white transition-colors">02</span>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item group cursor-pointer">
+                            <div class="flex justify-between items-center py-6 border-b border-gray-800 group-hover:border-white transition-colors duration-300">
+                                <h3 class="text-3xl md:text-4xl font-light group-hover:pl-4 transition-all duration-300">Product Design</h3>
+                                <span class="text-gray-600 group-hover:text-white transition-colors">03</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sports -->
+        <section class="py-32 px-6 bg-gradient-to-b from-transparent to-black/50">
+            <div class="max-w-7xl mx-auto text-center">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">Beyond the Screen</h2>
+                <p class="text-xl text-gray-400 mb-16 max-w-2xl mx-auto">
+                    I believe in maintaining a healthy balance. Sports play a huge role in my life.
+                </p>
+                <div class="flex flex-wrap justify-center gap-6" id="sports-container">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Hobbies / Letterboxd -->
+        <section class="py-32 px-6 max-w-5xl mx-auto">
+            <div class="glass-card p-8 md:p-20 rounded-3xl relative overflow-hidden group text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-10">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-green-500 blur-[100px] opacity-10 group-hover:opacity-20 transition-opacity"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-blue-500 blur-[100px] opacity-10 group-hover:opacity-20 transition-opacity"></div>
+                
+                <div class="relative z-10 max-w-lg">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-6">Cinema Critique</h2>
+                    <p class="text-xl text-gray-300 mb-8 font-light">
+                        When I'm not coding or playing sports, I'm immersing myself in movies and series. Check out my reviews and watchlist.
+                    </p>
+                </div>
+                
+                <div class="relative z-10 shrink-0">
+                    <a href="https://boxd.it/dXqa3" target="_blank" class="group/btn relative inline-flex items-center justify-center px-8 py-4 overflow-hidden font-bold text-white transition-all duration-300 bg-transparent border border-white rounded-full hover:bg-white hover:text-black">
+                        <span class="mr-2">Visit Letterboxd</span>
+                        <svg class="w-4 h-4 transition-transform group-hover/btn:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="min-h-[80vh] flex flex-col justify-center items-center px-6 text-center relative">
+            <h2 class="text-sm font-bold tracking-widest text-gray-500 mb-8 uppercase">Start a conversation</h2>
+            
+            <a href="mailto:darshhshah13@gmail.com" class="group relative inline-block">
+                <span class="text-4xl md:text-7xl lg:text-8xl font-bold relative z-10 transition-colors duration-300">
+                    Let's Talk
+                </span>
+                <div class="absolute inset-x-0 bottom-2 h-4 bg-white transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></div>
+            </a>
+            
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-16 text-lg font-light">
+                <div class="flex flex-col gap-2">
+                    <span class="text-gray-500 text-sm uppercase font-bold">Email</span>
+                    <a href="mailto:darshhshah13@gmail.com" class="hover:text-white text-gray-300 transition-colors">darshhshah13@gmail.com</a>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <span class="text-gray-500 text-sm uppercase font-bold">Social</span>
+                    <a href="https://www.instagram.com/darsh_shah13/" target="_blank" class="hover:text-white text-gray-300 transition-colors">Instagram</a>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <span class="text-gray-500 text-sm uppercase font-bold">Phone</span>
+                    <a href="tel:+918000087000" class="hover:text-white text-gray-300 transition-colors">+91 8000087000</a>
+                </div>
+            </div>
+            
+            <footer class="absolute bottom-6 w-full text-center text-xs text-gray-700 font-mono">
+                DESIGNED & DEVELOPED BY DARSH SHAH &copy; 2024
+            </footer>
+        </section>
+    </main>
+
+    <script>
+        // Three.js Background
+        const initThree = () => {
+            const container = document.getElementById('canvas-container');
+            const scene = new THREE.Scene();
+            
+            // Fog for depth
+            scene.fog = new THREE.FogExp2(0x050505, 0.02);
+
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            // Particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 3000;
+            const posArray = new Float32Array(particlesCount * 3);
+            const scaleArray = new Float32Array(particlesCount);
+
+            for(let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 20; // Spread out more
+            }
+            for(let i = 0; i < particlesCount; i++) {
+                scaleArray[i] = Math.random();
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            particlesGeometry.setAttribute('aScale', new THREE.BufferAttribute(scaleArray, 1));
+
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.015,
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.6,
+            });
+
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+
+            // Geometric Shape - Icosahedron
+            const geometry = new THREE.IcosahedronGeometry(1.5, 0);
+            const material = new THREE.MeshBasicMaterial({ 
+                color: 0x333333, 
+                wireframe: true,
+                transparent: true,
+                opacity: 0.15
+            });
+            
+            // Add inner solid core for better visibility
+            const innerGeo = new THREE.IcosahedronGeometry(1.4, 0);
+            const innerMat = new THREE.MeshBasicMaterial({
+                color: 0x000000,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            const mesh = new THREE.Mesh(geometry, material);
+            const innerMesh = new THREE.Mesh(innerGeo, innerMat);
+            
+            const group = new THREE.Group();
+            group.add(mesh);
+            group.add(innerMesh);
+            scene.add(group);
+
+            camera.position.z = 4;
+
+            // Mouse interaction
+            let mouseX = 0;
+            let mouseY = 0;
+            let targetX = 0;
+            let targetY = 0;
+            
+            const windowHalfX = window.innerWidth / 2;
+            const windowHalfY = window.innerHeight / 2;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX - windowHalfX);
+                mouseY = (event.clientY - windowHalfY);
+            });
+
+            const clock = new THREE.Clock();
+
+            const animate = () => {
+                targetX = mouseX * 0.001;
+                targetY = mouseY * 0.001;
+
+                const elapsedTime = clock.getElapsedTime();
+
+                // Rotate entire particle system slowly
+                particlesMesh.rotation.y = elapsedTime * 0.02;
+                particlesMesh.rotation.x = elapsedTime * 0.01;
+
+                // Smooth rotation for central object
+                group.rotation.y += 0.005 * (targetX - group.rotation.y);
+                group.rotation.x += 0.005 * (targetY - group.rotation.x);
+                
+                // Constant gentle rotation
+                group.rotation.z = elapsedTime * 0.1;
+                
+                // Parallax effect on particles
+                particlesMesh.rotation.y += 0.05 * (targetX - particlesMesh.rotation.y);
+                particlesMesh.rotation.x += 0.05 * (targetY - particlesMesh.rotation.x);
+
+                renderer.render(scene, camera);
+                requestAnimationFrame(animate);
+            };
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        };
+
+        // GSAP Animations
+        const initGSAP = () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero Reveal
+            const tl = gsap.timeline();
+            
+            tl.to('.hero-text', {
+                y: 0,
+                duration: 1.8,
+                ease: 'power4.out',
+                delay: 0.2
+            })
+            .to('.hero-sub', {
+                y: 0,
+                duration: 1.5,
+                ease: 'power3.out',
+            }, "-=1.2");
+
+            // About Section
+            gsap.from('.about-trigger > *', {
+                scrollTrigger: {
+                    trigger: '.about-trigger',
+                    start: 'top 85%',
+                },
+                y: 30,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.1,
+                ease: 'power3.out'
+            });
+
+            // Skills Slide in
+            gsap.from('.skill-item', {
+                scrollTrigger: {
+                    trigger: '.skills-trigger',
+                    start: 'top 85%',
+                },
+                x: 30,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.15,
+                ease: 'power2.out'
+            });
+
+            // Sports Generation & Animation
+            const sports = [
+                { name: 'Volleyball', icon: '🏐' },
+                { name: 'Cricket', icon: '🏏' },
+                { name: 'Basketball', icon: '🏀' },
+                { name: 'Swimming', icon: '🏊‍♂️' },
+                { name: 'Chess', icon: '♟️' }
+            ];
+            
+            const sportsContainer = document.getElementById('sports-container');
+            
+            sports.forEach(sport => {
+                const div = document.createElement('div');
+                div.className = 'glass-card px-8 py-6 rounded-2xl text-xl font-medium cursor-default sport-chip hover:bg-white/10 flex items-center gap-3';
+                div.innerHTML = `<span>${sport.icon}</span> ${sport.name}`;
+                sportsContainer.appendChild(div);
+            });
+
+            gsap.from('.sport-chip', {
+                scrollTrigger: {
+                    trigger: '#sports-container',
+                    start: 'top 85%',
+                },
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.1,
+                ease: 'back.out(1.5)'
+            });
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initThree();
+            initGSAP();
+        });
+    </script>
+</body>
+</html>
